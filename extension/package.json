@@ -1,0 +1,49 @@
+{
+  "name": "ferry-spike",
+  "displayName": "Ferry Reentrancy Spike",
+  "description": "M0 spike: verify a LanguageModelChatProvider can forward to Copilot from inside its own handler and stream back.",
+  "publisher": "ferry",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "ferry-spike",
+        "displayName": "Ferry Spike"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ferry-spike.baseline",
+        "title": "Ferry Spike: Measure direct Copilot baseline (TTFT)"
+      },
+      {
+        "command": "ferry-spike.showLog",
+        "title": "Ferry Spike: Show timing log"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.104.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.9.2"
+  }
+}
