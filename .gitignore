@@ -1,0 +1,28 @@
+# Design / working documents (private)
+design/
+
+# Go
+/router/ferryd
+/router/ferry
+*.exe
+*.test
+*.out
+/dist/
+centroids.json
+
+# Node / TypeScript (extension)
+node_modules/
+extension/out/
+extension/dist/
+*.vsix
+.esbuild/
+
+# Editor / OS
+.DS_Store
+.vscode/
+*.swp
+.idea/
+
+# Logs / local data
+*.log
+decisions.jsonl

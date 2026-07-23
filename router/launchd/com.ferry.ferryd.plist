@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ferry router daemon launchd user agent.
+
+  Edit the absolute paths below (launchd does not expand ~), then:
+
+    cp router/launchd/com.ferry.ferryd.plist ~/Library/LaunchAgents/
+    launchctl load   ~/Library/LaunchAgents/com.ferry.ferryd.plist   # start + enable at login
+    launchctl unload ~/Library/LaunchAgents/com.ferry.ferryd.plist   # stop + disable
+    launchctl kickstart -k gui/$(id -u)/com.ferry.ferryd            # restart
+
+  SIGHUP the running daemon to reload centroids after `ferry build`:
+    launchctl kill HUP gui/$(id -u)/com.ferry.ferryd
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ferry.ferryd</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/ferryd</string>
+        <string>-config</string>
+        <string>/Users/CHANGEME/.config/ferry/config.yaml</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>StandardOutPath</key>
+    <string>/Users/CHANGEME/Library/Logs/ferryd.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/CHANGEME/Library/Logs/ferryd.err.log</string>
+</dict>
+</plist>
