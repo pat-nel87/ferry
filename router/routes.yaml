@@ -1,0 +1,45 @@
+# Ferry route taxonomy. `ferry build` embeds every example and averages it into
+# a per-route centroid; `ferry validate` runs leave-one-out to measure how
+# separable the taxonomy is before the router ever sees live traffic.
+#
+# TODO(owner): these examples are placeholders to make the pipeline runnable.
+# Replace and expand them with your own real prompts. Aim for at least 8 per
+# route; more and more varied is better. Rerun `ferry build` after any edit,
+# since centroids are only valid for the exact examples and embedding model that
+# produced them.
+schema_version: 1
+embedding_model: nomic-embed-text-v1.5
+routes:
+  - name: local
+    description: Mechanical transforms, boilerplate, formatting, trivial one-liners
+    examples:
+      - "convert this JSON to YAML"
+      - "write a gitignore for a Go project"
+      - "regex to match an IPv4 address"
+      - "format this SQL query"
+      - "rename this variable everywhere in the file"
+      - "add a docstring to this function"
+      - "convert this snake_case struct to camelCase JSON tags"
+      - "give me a curl command for this endpoint"
+  - name: base
+    description: Ordinary coding questions, small edits, explanations
+    examples:
+      - "why is this goroutine leaking"
+      - "add a flag to this cobra command"
+      - "explain what this middleware does"
+      - "write a unit test for this function"
+      - "how do I read a file line by line in Go"
+      - "fix this off-by-one error in the loop"
+      - "what does this TypeScript generic constraint mean"
+      - "add error handling to this HTTP handler"
+  - name: premium
+    description: Architecture, multi-file reasoning, subtle debugging, design review
+    examples:
+      - "review this service for race conditions and propose a locking strategy"
+      - "design a migration path from X to Y across these services"
+      - "trace why this distributed transaction occasionally deadlocks"
+      - "propose a caching architecture for this read-heavy workload"
+      - "refactor these three packages to remove the circular dependency"
+      - "audit this authentication flow for security weaknesses"
+      - "why does throughput collapse under load and how do we fix it"
+      - "design an event schema that stays backward compatible as we evolve it"

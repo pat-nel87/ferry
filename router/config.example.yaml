@@ -1,0 +1,49 @@
+# Ferry router daemon config. Copy to config.yaml and edit. Every field is
+# optional; omitted fields fall back to the built-in defaults shown here.
+#
+# Pass with: ferryd -config /path/to/config.yaml
+# The daemon reloads centroids (not this file) on SIGHUP.
+
+# TCP address to bind. Localhost only in v1.
+listen: "127.0.0.1:7893"
+
+# Hard ceiling on the whole /v1/route handler. If tier 1 has not returned by
+# then, the daemon answers with the tier-0 result or the default route.
+decision_deadline_ms: 250
+
+# Path to the centroids.json produced by `ferry build`.
+centroids_path: "centroids.json"
+
+embedding:
+  # Base URL of the OpenAI-compatible embeddings backend. The daemon appends
+  # /v1/embeddings. This is the UNO Q in the reference deployment, but any
+  # embeddings server (Ollama, llama.cpp, vLLM) works by changing this URL.
+  # Leave empty to disable tier 1 entirely (serves tier 0 + default only).
+  endpoint: "http://uno-q.local:8082"
+  # Embedding model name sent to the backend. Must match the model recorded in
+  # centroids.json, or tier 1 is disabled with a loud log line.
+  model: "nomic-embed-text-v1.5"
+  # Per-request client timeout for an embedding call.
+  timeout_ms: 200
+  # Background health-probe interval. The backend is never probed on the request
+  # path; a failing probe short-circuits tier 1 (off-LAN behavior).
+  health_probe_interval_s: 30
+
+# Tier-0 deterministic-rule thresholds (spec section 5.3).
+tier0:
+  context_large_tokens: 20000
+  short_message_chars: 200
+  small_context_tokens: 2000
+
+# Tier-1 centroid-matching decision policy (spec section 5.4).
+tier1:
+  threshold: 0.60
+  min_margin: 0.08
+  default_route: "base"
+
+telemetry:
+  # JSONL decision log. XDG-respecting default.
+  log_path: "~/.local/share/ferry/decisions.jsonl"
+  # How long the daemon holds a decision half awaiting the extension's
+  # completion before flushing it with null outcome fields.
+  pending_ttl_s: 300

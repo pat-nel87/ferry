@@ -1,0 +1,49 @@
+# Golden routing regression set. `floor` is the minimum accuracy the live test
+# asserts (UNOQ_LIVE=1). This is the safety net for taxonomy edits: when you
+# change routes.yaml, this catches regressions in real routing behavior.
+#
+# TODO(owner): expand to 30+ cases covering the prompts you actually send. The
+# expected route is your judgment of where each prompt should go.
+floor: 0.70
+cases:
+  # local: mechanical, trivial
+  - prompt: "convert this JSON blob to YAML"
+    expect: local
+  - prompt: "write a .gitignore for a Node project"
+    expect: local
+  - prompt: "regex that matches a UUID"
+    expect: local
+  - prompt: "format this messy JSON"
+    expect: local
+  - prompt: "give me the curl command for a POST with a JSON body"
+    expect: local
+  - prompt: "convert these struct fields to camelCase"
+    expect: local
+
+  # base: ordinary coding
+  - prompt: "why might this goroutine never exit"
+    expect: base
+  - prompt: "add a --verbose flag to this command"
+    expect: base
+  - prompt: "write a table-driven test for this parser"
+    expect: base
+  - prompt: "explain what this decorator does"
+    expect: base
+  - prompt: "how do I stream a large file without loading it into memory"
+    expect: base
+  - prompt: "add proper error wrapping to this function"
+    expect: base
+
+  # premium: architecture, subtle reasoning
+  - prompt: "review this connection pool for race conditions and propose a fix"
+    expect: premium
+  - prompt: "design a zero-downtime migration from this schema to the new one"
+    expect: premium
+  - prompt: "our p99 latency spikes under load, trace the likely causes across these services"
+    expect: premium
+  - prompt: "refactor these packages to break the circular import without changing behavior"
+    expect: premium
+  - prompt: "audit this token refresh flow for security issues"
+    expect: premium
+  - prompt: "propose an event-sourcing design that stays backward compatible"
+    expect: premium
